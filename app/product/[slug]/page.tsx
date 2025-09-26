@@ -1,5 +1,5 @@
 import { client } from "../../../lib/client";
-import Show from "../Show.jsx";
+import Show from "../Show";
 
 type PageProps = {
   params: {

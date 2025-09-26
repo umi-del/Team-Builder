@@ -11,6 +11,17 @@ interface HomeProps {
 }
 
 const Home = ({ products, bannerData }: HomeProps) => {
+  const [sortOrder, setSortOrder] = useState<string>("default");
+
+  // Sort products based on selected order
+  const sortedProducts = [...products].sort((a, b) => {
+    if (sortOrder === "low-to-high") {
+      return a.price - b.price;
+    } else if (sortOrder === "high-to-low") {
+      return b.price - a.price;
+    }
+    return 0; // default order
+  });
 
   return (
     <main>
@@ -27,14 +38,27 @@ const Home = ({ products, bannerData }: HomeProps) => {
         {/* <p className=" text-base text-secondary">Best in the Market</p> */}
       </section>
 
+      {/* === SORT DROPDOWN  */}
+      <section className="flex justify-center mb-6">
+        <select
+          value={sortOrder}
+          onChange={(e) => setSortOrder(e.target.value)}
+          className="px-4 py-2 border border-gray-300 rounded-md bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-primary"
+        >
+          <option value="default">Sort by Price</option>
+          <option value="low-to-high">Low to High</option>
+          <option value="high-to-low">High to Low</option>
+        </select>
+      </section>
+
       {/* === SHOW PRODUCTS  */}
       <section
-        className=" grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4
+        className=" grid grid-cols-3 sm:grid-cols-4 md:grid-cols-3
        lg:mx-20 overflow-hidden
       "
       >
         {/* === MAP PRODUCTS  */}
-        {products?.map((products: ProductsTypes) => {
+        {sortedProducts?.map((products: ProductsTypes) => {
           return <Products key={products._id} products={products} />;
         })}
       </section>

@@ -68,9 +68,9 @@ const Products = ({ products, gap }: ProductsProps) => {
           <p> {products.name} </p>
           <div className=" flex gap-3">
             <span className=" text-sm text-lightGray line-through ">
-              ${products.oldPrice}
+              ¥{products.oldPrice.toLocaleString('ja-JP')}
             </span>
-            <b className=" text-zinc-900 "> ${products.price} </b>
+            <b className=" text-zinc-900 "> ¥{products.price.toLocaleString('ja-JP')} </b>
           </div>
         </nav>
 

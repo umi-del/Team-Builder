@@ -5,31 +5,41 @@ import Marquee from "../../comps/Marquee";
 import { urlFor } from "../../lib/client";
 import { UC } from "../context";
 import { Minus, Plus, Star } from "../../comps/Svg";
+import { ProductsTypes } from "../page";
 
-const Show = ({ product, products }) => {
+interface ShowProps {
+  product: ProductsTypes;
+  products: ProductsTypes[];
+}
+
+const Show = ({ product, products }: ShowProps) => {
   console.log("show");
   const { incQty, decQty, qty, onAdd } = useContext(UC);
   // USE STATES
-  const [photoIndex, setphotoIndex] = useState(0);
+  const [photoIndex, setphotoIndex] = useState<number>(0);
 
-  const [zoom, setZoom] = useState(false);
+  const [zoom, setZoom] = useState<boolean>(false);
 
-  const imgMouseOver = (e) => {
+  const imgMouseOver = (e: React.MouseEvent<HTMLImageElement>) => {
     const img = document.getElementById("img");
-    const x = e.clientX;
-    const y = e.clientY;
+    if (img) {
+      const x = e.clientX;
+      const y = e.clientY;
 
-    img.style.transformOrigin = ` ${x}px ${y}px`;
-    img.style.transform = "scale(2)";
-    setZoom(true);
+      img.style.transformOrigin = ` ${x}px ${y}px`;
+      img.style.transform = "scale(2)";
+      setZoom(true);
+    }
   };
 
   const mouseLeave = () => {
     const img = document.getElementById("img");
-    img.style.transform = "scale(1)";
-    img.style.transformOrigin = ` center`;
+    if (img) {
+      img.style.transform = "scale(1)";
+      img.style.transformOrigin = ` center`;
 
-    setZoom(false);
+      setZoom(false);
+    }
   };
 
   return (
@@ -101,7 +111,7 @@ const Show = ({ product, products }) => {
               <div className=" text-secondary font-medium ">DETAILS:</div>
               <p className="w-2/3 text-lightGray"> {product.details}</p>
 
-              <div className=" my-4 text-2xl font-bold"> ${product.price} </div>
+              <div className=" my-4 text-2xl font-bold"> ¥{product.price.toLocaleString('ja-JP')} </div>
 
               {/* ==== QUANTITY SHOW  */}
               <div className="flex">
@@ -146,7 +156,7 @@ const Show = ({ product, products }) => {
 
               <div
                 className=" text-center hover:scale-105 transition shadow-md cursor-pointer
-                 bg-primary text-xl px-8 py-2  text-highLight ring-1 ring-primary"
+                 bg-primary text-white text-xl px-8 py-2  text-highLight ring-1 ring-primary"
               >
                 Buy Now
               </div>

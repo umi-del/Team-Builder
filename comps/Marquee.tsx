@@ -1,8 +1,13 @@
 import styles from "../styles/Marquee.module.css";
 import Products from "../app/Products";
 import { memo } from "react";
+import { ProductsTypes } from "../app/page";
 
-const Marquee = ({ products }) => {
+interface MarqueeProps {
+  products: ProductsTypes[];
+}
+
+const Marquee = ({ products }: MarqueeProps) => {
   console.log("marquee");
   return (
     <div className=" mt-20">
@@ -10,10 +15,10 @@ const Marquee = ({ products }) => {
         You may also like
       </h1>
 
-      <section className=" mt-10 relative h-52 sm:h-96  w-full  overflow-hidden">
-        <div className={`flex  justify-center`}>
+      <section className=" mt-10 relative h-52 sm:h-96  w-full  overflow-x-auto scrollbar-hide">
+        <div className={`flex flex-row-reverse justify-center`}>
           {products.map((product) => (
-            <Products gap={"mr-5"} key={product._id} products={product} />
+            <Products gap={"ml-5"} key={product._id} products={product} />
           ))}
         </div>
       </section>
